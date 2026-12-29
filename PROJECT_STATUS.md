@@ -2,7 +2,7 @@
 
 **Status date:** 2026-09-22
 
-**Repository:** `D:\Work\UNity\git\xiii\xiii`
+**Repository:** `D:\Work\XIII\xiii`
 
 **Baseline revision:** `c85b9d1` (`main`); Ego Reborn bug fixes, Boss HP Gate 60/40/20, and ID refactors implemented.
 
@@ -15,18 +15,18 @@ This file is the repository entry point for deciding what is design canon, what 
 When two sources disagree, use this order:
 
 1. **Latest explicit Director decision marked LOCK.** A newer explicit Director decision overrides every document below it.
-2. **Funding Demo contract.** For the May 2027 demo, use `12_FRANKEN_XIII_Funding_Demo_May2027_STANDARD_v1.10.1.md` from the GDD Standard Pack. The filename says `v1.10.1`, but its internal document code is `v1.10.5`; treat the internal code as the content version.
-3. **Latest scoped update.** `FRANKEN_XIII_SESSION_SUMMARY_2026-09-10.md` / changelog `v1.10.6` overrides the Funding Demo contract only for the narrative changes it explicitly locks. Its historical implementation and test claims are not verification evidence.
-4. **Battle terminology baseline.** `02_FRANKEN_XIII_Combat_System_STANDARD_v1.10.0.docx` and `FRANKEN_XIII_BATTLE_FULL_CONTEXT_2026-09-02_v1.10.0.md` define shared terminology and full-game architecture unless the Funding Demo contract explicitly overrides them.
+2. **Battle and Funding Demo master.** `30_BATTLE_DEMO_MASTER_v2.5.0_CURRENT.md` is the current reference for battle and demo scope and overrides conflicting passages in the other pack documents. Only its `DIRECTOR` entries, and `BASELINE` entries that do not conflict with them, are rules. `PROPOSED`, `TEST`, and `OPEN` entries, including the values in `30_COMBAT_DEMO_DATA_v2.5.0`, are not approved rules.
+3. **Funding Demo scope and assets.** For the May 2027 demo, use `26_FUNDING_DEMO_STORYBOARD_ASSET_MANIFEST_v2.4.1_CLEAN.md` and `25_FUNDING_DEMO_BLUEPRINT_v2.4.1_CLEAN.md`. The Storyboard & Asset Manifest wins over the shorter Blueprint on timing and scope.
+4. **Combat rules and terminology baseline.** `05_COMBAT_SYSTEM_MASTER_v2.3.1_CLEAN.md` is the combat authority; `06_BATTLE_SYSTEM_STANDARD_v2.3.1_CLEAN.md` and `04_TERMINOLOGY_STANDARD_v2.4.1_CLEAN.md` define shared terminology. For other disciplines, follow the authority hierarchy in `01_GDD_STANDARD_PACK_v2.4.1_CLEAN.md`.
 5. **Current repository implementation.** Source, scenes, assets, packages, and ProjectSettings describe what exists now. They do not silently redefine a LOCK design rule.
 6. **Fresh verification evidence.** A claim such as PASS, playable, or build-ready requires a current reproducible compile, build, automated test, or recorded playtest against the current revision.
 7. **Historical handoffs and logs.** Older summaries, logs, backups, and superseded documents are context only.
 
 The GDD Standard Pack currently lives outside this repository at:
 
-`D:\Work\UNity\Project\FRANKEN_XIII_GDD_STANDARD_PACK_2026-09-02_v1.10.0`
+`D:\Work\XIII\FRANKEN_XIII_CLEAN_PACK_v2.4.1`
 
-Do not use the directory name alone as the content version. Several files received later internal revisions without being renamed.
+Do not use the directory name alone as the content version. Files in the pack carry their own versions, such as the v2.5.0 battle and demo master. This pack replaces the v1.10.x GDD Standard Pack, which is historical context only.
 
 ## 2. Director decision 2026-09-20 — per-actor Beat model — LOCK
 
@@ -42,20 +42,108 @@ This decision supersedes the Funding Demo rule for six shared Action Nodes:
 
 The resulting Demo maximum is still six player actions when all three Characters fill both Beats, but it is a **3 Characters × 2 Beats allocation**, not a flexible six-node shared budget.
 
-## 3. Funding Demo rules still relevant to this repository
+## 3. Funding Demo rules relevant to this repository
 
-- The Demo roster is XIII, Lê Mặc, and An.
-- The older contract specifies six shared Action Nodes. This point is **SUPERSEDED** by the Director decision above; its Soul, Daze, Special, boss, and Playable Knowledge rules remain applicable unless separately overridden.
-- Soul capacity is **3 Red Soul + up to 6 Blue Soul**. Costs consume Red first, then Blue.
-- Red Soul refills at the start of a Player Phase. Blue Soul persists across rounds.
-- Soul earned during Execute becomes available in the next Player Phase; it cannot rewrite the executing plan.
-- Blue Soul rewards are authored as: +2 when Limit is broken into Daze, +1 on Crit, and +1 on Weakpoint when the hit is not already a Crit.
-- There is no Guard command. Defense is proactive through Limit damage and Daze interruption.
-- An's `Nhập Hồn` and Mặc's `Toàn Thức` are instant Special commands: Soul cost, 0 Action Node, two-round cooldown.
-- XIII's `Bản Ngã Tái Sinh` is a scripted 0-Soul climax command unlocked at the 20% Boss HP threshold; the contract also requires an immediate 3 Red + 6 Blue refill, impact freeze, cut-in, finisher, and Phase 3 DPS-race handoff.
-- Special presentation is part of the contract: `Nhập Hồn` requires a vignette/noise/audio treatment, and `Toàn Thức` requires an enemy reticle rather than text-only status.
-- The boss encounter is a multi-entity contract: Bách Mệnh Quan plus two Hộc Tử Thi, phase transitions, 600 feedback damage, damage reduction while drawers protect the coffin, and top-down stun when the coffin is Dazed.
-- Playable Knowledge must change combat or narrative outcomes; it is not optional flavor-only lore.
+Reconciled on 2026-12-29 with `30_BATTLE_DEMO_MASTER_v2.5.0_CURRENT.md`. Labels follow that document: `DIRECTOR` is a decision, `BASELINE` is an inherited rule that does not conflict with one, and `PROPOSED` / `TEST` / `OPEN` are not approved rules.
+
+### 3.1 Current rules
+
+**Scope and round flow**
+
+- `DIRECTOR` The Demo roster is XIII, Lê Mặc, and An. The Demo has two normal combats (bandits, then ghouls) and one boss fight in the underground Lab, with no return to Bãi Tha Ma for the boss.
+- `BASELINE` Each playable Character has 2 Beats per Player Phase, which matches section 2. Enemy Intent is committed and shown before Player Planning.
+- `BASELINE` Beat slots are chosen manually, an occupied slot can be replaced, and an empty Beat keeps its position.
+- `DIRECTOR` There is no action Priority and no Counter. New buffs, debuffs, Shields, Weakpoints, and Daze affect calculations from the next Beat. HP and existing Shield change live, hit by hit.
+- `DIRECTOR` A multi-hit source finishes all of its hits before Downed is checked. Sources that have not started then move to another valid target. This settles part of the intra-Beat policy that section 2 lists as OPEN; the exact contact order and tie-break remain `OPEN`.
+
+**Soul**
+
+- `BASELINE` Capacity is **3 Red Soul + up to 6 Blue Soul**. Costs consume Red first, then Blue. Red refills at the start of a Player Phase, one per Standing Active Character. Blue persists across rounds within a battle.
+- `DIRECTOR` Soul earned during Execute is usable only from the next Player Phase.
+- `BASELINE` Blue Soul rewards: +1 on Break, +1 on Crit (once per actor, battle, and target), +1 on Weakpoint when the hit is not a Crit, +1 on Overkill per enemy, and +2 delayed from a Generate skill. The Weakpoint trigger is `PROPOSED` and the Overkill threshold is `OPEN`.
+
+**Hit, Limit, and Daze**
+
+- `DIRECTOR` Miss and passive Guard exist, with rates tuned later in data. Passive Guard is not a command. A Guard halves damage before Guard Penetration.
+- `DIRECTOR` While a Front target stands, single-target melee cannot select the Rear. Ranged and AoE attacks can reach it.
+- `DIRECTOR` Every hit that removes HP and is not Guarded reduces Limit by exactly 1. Misses, Guarded hits, and fully absorbed hits reduce it by 0. Damage size, Crit, Weakness, and `Nhập Hồn` do not multiply Limit.
+- `DIRECTOR` Break in round R causes Daze and cancels that source's remaining actions in R. In R+1 and R+2 the target acts normally and has no Limit to reduce. Limit returns to full at the start of R+3.
+
+**Signatures, healing, and items**
+
+- `Nhập Hồn` (An): `DIRECTOR` doubles the result of the buffed Attack or Skill and never doubles Break or Limit. `BASELINE` 0 Soul, 0 Beat, two-round cooldown, no stacking.
+- `Toàn Thức` (Mặc): `DIRECTOR` **0 Soul, 1 Beat**. It reveals Weakness, Profile, HP, and Limit, and places one Weakpoint that increases damage taken from the first source that deals damage. The bonus (25%) is `TEST`.
+- `Bản Ngã Tái Sinh` (XIII): `BASELINE` scripted at 20% Boss HP, 0 Soul, 0 Beat. Refill timing and the finisher are `OPEN`. The current sample refills 3 Red + 6 Blue at the next Player Planning.
+- `DIRECTOR` Healing and Shield skills use base + coefficient × stat + bonus, not %MaxHP alone. The old 800 heal and 350/700 Shield values are historical.
+- `DIRECTOR` The four Demo items are Potion, Hi-potion, Antidote, and Revive. Their effect values and starting quantities are not final.
+
+**Boss: Bách Mệnh Quan**
+
+- `DIRECTOR` The body has 3 actions per Enemy Phase and each Hộc Tử Thi has 1, for up to 5 while both are active.
+- `BASELINE` HP gates sit at 60/40/20%. Overflow handling and transition timing are `PROPOSED`.
+- `DIRECTOR` Top-down Stun from a Dazed coffin is kept as a direction. Its duration and propagation are `PROPOSED`.
+- `TEST` Destroying a Hộc Tử Thi deals 60 feedback damage to the body, replacing the old 600. While parts are active, the body takes ×0.7 damage (two parts) or ×0.85 (one part).
+
+**Not re-stated in v2.5.0**
+
+- Playable Knowledge changing combat or narrative outcomes, and the `Nhập Hồn` vignette/noise/audio and `Toàn Thức` reticle requirements, come from the v1.10.x contract. They were not checked against the art and narrative documents in the current pack.
+
+### 3.2 Code differences from v2.5.0
+
+Found by reading the code at `49e04a0` on 2026-12-29. Nothing was run and no code was changed. `BM` is [`BattleManager.cs`](Assets/_Project/Scripts/Combat/BattleManager.cs); other files are in `Assets/_Project/Scripts/Combat/Domain` unless a path is given.
+
+**A. Conflicts with a `DIRECTOR` rule**
+
+| ID | Area | Current code | Evidence |
+|---|---|---|---|
+| A1 | `Toàn Thức` cost | Resolves instantly during Planning and uses 0 Beats instead of 1. | `BM:952-983`, `BM:1006-1048`; `SpecialCommandRules.cs:49-54` |
+| A2 | `Toàn Thức` effect | Sets a Weakpoint flag only. There is no reveal of Weakness, Profile, HP, and Limit. The flag is never cleared, so every later source benefits, and it applies immediately. | `BM:1038`; `DamageCalculatorRules.cs:62` |
+| A3 | `Nhập Hồn` | Also multiplies Limit damage. It applies to Skills only, not Attacks. | `DamageCalculatorRules.cs:88`; `BM:1619-1625` |
+| A4 | Limit damage | Uses Break stats × multipliers, and Weakpoint doubles it. Basic Attacks deal 0. Limit still drops when Shield or coffin protection absorbs all damage. | `DamageCalculatorRules.cs:79-89`; `BM:1740-1742` |
+| A5 | Daze and recovery | The first cancelled action clears Daze and refills Limit at once. A Dazed Boss therefore loses one Beat, then acts in the next two. There is no R+1/R+2 recovery. | `BM:2192-2201` |
+| A6 | Priority | Player actions in a Beat are sorted by Item/Support, then Attack, then Special. | `BM:1344-1357`, `BM:1372-1385` |
+| A7 | Same-Beat effects | Shield, ATK buffs, DEF shred, Blind, Weakpoint, and Daze apply immediately instead of from the next Beat. | `BM:1525`, `BM:1721`, `BM:1746`, `BM:1905`, `BM:2013` |
+| A8 | Retargeting | A player action whose target has died is cancelled. Enemy attacks do retarget. | `BM:1395-1400`, `BM:2212-2227` |
+| A9 | Miss and Guard | Miss exists only as a flat 50% while Blind. Passive Guard does not exist. | `BM:1602`, `BM:2284` |
+| A10 | Front and Rear | Not implemented. Any enemy can be targeted. | `BM:1117-1202`, `BM:2078` |
+| A11 | Multi-hit | Not implemented. Skill data has no hit count, and each action applies damage once. | `Assets/_Project/Scripts/Combat/SkillData.cs:35-57`; `BM:1700` |
+| A12 | Healing and Shield skills | `Dẫn Hồn Thuật` heals 30% MaxHP and `Hộ Thân Phù` grants a fixed 350 Shield. Neither scales with a stat. | `Assets/_Project/Scripts/Interaction/CharacterInteraction.cs:162-166`; `BM:1900-1914` |
+| A13 | Items | The list is Hồi Hoàn Đan, Power Elixir, Hồn Hoàn, and Antidote, 9 each. Hi-potion and Revive are missing. | `BM:154-183` |
+| A14 | Top-down Stun | Not implemented. The suppression flag is only ever set to `false`. | `BM:205`, `BM:234`, `BM:1689` |
+
+**B. Conflicts with a `BASELINE` rule**
+
+| ID | Area | Current code | Evidence |
+|---|---|---|---|
+| B1 | Enemy Intent | Generated after the player's plan has executed, so it cannot be shown before Planning. | `BM:1863-1868` |
+| B2 | Beat selection | The Beat is assigned automatically in order, with no manual slot choice or in-place replacement. | `BM:1218-1262` |
+| B3 | Weakpoint Blue Soul | The +1 reward is missing. | `CombatRewardRules.cs:7-24` |
+
+**C. Differs from `PROPOSED` or `TEST` content only.** Do not change code to match until approved.
+
+| ID | Area | Current code | Evidence |
+|---|---|---|---|
+| C1 | Damage formula | Subtracts DEF with a 10% minimum; v2.5.0 proposes `100 / (100 + DEF)`. Daze forces a Crit instead of ×1.5 damage. Normal enemy attacks and Boss AoE use random ranges and bypass the formula, DEF, and Shield. | `DamageCalculatorRules.cs:55-77`; `BM:2296-2313`, `BM:2399-2421` |
+| C2 | Coffin protection | Any living coffin blocks **all** body damage in Phase 1, against the sample ×0.7/×0.85. | `BossEncounterRules.cs:98-115` |
+| C3 | Feedback damage | A constant of 600 exists but nothing uses it, so destroying a coffin has no effect on the body. | `BossEncounterRules.cs:48` |
+| C4 | Phase change | Phase changes as soon as a hit reaches the gate, so one Execute can cross several gates. Phase changes do not disable coffins. | `BM:1702-1715`; `BossEncounterRules.cs:165-183` |
+| C5 | `Bản Ngã Tái Sinh` | The player presses a button and the refill is immediate. | `BM:997-1000` |
+| C6 | Overkill | Any kill grants +1. The threshold is `OPEN`. | `BM:1767-1775` |
+| C7 | Blind | 50% miss chance for 1 turn, against the sample −0.15 Accuracy for 2 rounds. | `BM:1602`, `BM:1721-1722` |
+| C8 | Stats, skill kits, and Empty Bottle | Boss HP is 10000 against the sample 1200, skill kits differ from the sample, and every item returns a bottle. | `BossEncounterRules.cs:45`; `Assets/_Project/Scripts/Interaction/CharacterInteraction.cs:135-168`; `BM:1960` |
+
+**D. UI and tests that disagree with the code itself**
+
+| ID | Area | Finding | Evidence |
+|---|---|---|---|
+| D1 | Special button labels | Both labels say `1 SOUL`, but the actual cost is 0. | `BM:877`, `BM:883`; `SpecialCommandRules.cs:15` |
+| D2 | Special tests | Expect a cost of 1 Soul, and expect `Toàn Thức` to use no Beat. | `Assets/_Project/Tests/EditMode/SpecialCommandRulesTests.cs:8-22` |
+| D3 | Reward tests | Expect the old +2 on Daze and still treat the third argument as Weakpoint. The code grants +1 and treats it as Overkill. | `Assets/_Project/Tests/EditMode/CombatRewardRulesTests.cs:7-22` |
+| D4 | Coffin protection test | Expects 70 damage out of 100. The code returns 0. | `Assets/_Project/Tests/EditMode/BossEncounterRulesTests.cs:42-53` |
+
+**Already consistent with v2.5.0:** 2 Beats per Character; 3 + 1 + 1 enemy actions; Soul caps, Red-first cost, and exact refund; +1 Blue on Break; one Crit reward per actor and target; `Nhập Hồn` at 0 Soul, 0 Beat, and a two-round cooldown; HP clamping at 60/40/20%.
+
+Section 4 predates this review. Where the two disagree about Special costs, Soul rewards, boss phases, or items, use section 3.2.
 
 ## 4. Current implementation status
 

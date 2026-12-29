@@ -22,8 +22,8 @@ public class VFXSetup : EditorWindow
         }
 
         // 2. Copy ảnh từ ngoài vào Project (do AssetDatabase chỉ đọc file trong Project)
-        string extSlash = @"D:/Work/UNity/Assets/2D/VFX/pixel-art-slashes/128x128/Slash 1/color1/sprite-sheet.png";
-        string extHit = @"D:/Work/UNity/Assets/2D/VFX/effect-and-fx-pixel-part-6/Free/273.png";
+        string extSlash = @"D:/Work/XIII/Assets/2D/VFX/pixel-art-slashes/128x128/Slash 1/color1/sprite-sheet.png";
+        string extHit = @"D:/Work/XIII/Assets/2D/VFX/effect-and-fx-pixel-part-6/Free/273.png";
         
         string localSlash = "Assets/_Project/Sprites/VFX/slash_sprite-sheet.png";
         string localHit = "Assets/_Project/Sprites/VFX/hit_273.png";

@@ -2,7 +2,7 @@
 
 **Ngày xác minh:** 21/09/2026
 
-**Repository:** `D:\Work\UNity\git\xiii\xiii`
+**Repository:** `D:\Work\XIII\xiii`
 
 **Baseline:** `499f023` (`main`); working tree hiện chứa checkpoint Task 3 Instant Specials chưa commit.
 
